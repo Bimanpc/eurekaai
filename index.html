@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>Copy από αριστερά δεξιά</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    .row { display: flex; gap: 10px; align-items: center; }
+    input[type="text"] { width: 200px; padding: 5px; }
+    button { padding: 6px 12px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h3>Copy κειμένου από αριστερά στη δεξιά γραμμή</h3>
+
+  <div class="row">
+    <input id="left" type="text" placeholder="Αριστερό κείμενο">
+    <button id="copyBtn">copy</button>
+    <input id="right" type="text" placeholder="Δεξί κείμενο">
+  </div>
+
+  <script>
+    const left  = document.getElementById('left');
+    const right = document.getElementById('right');
+    const btn   = document.getElementById('copyBtn');
+
+    btn.addEventListener('click', () => {
+      right.value = left.value;      // αντιγραφή από αριστερά προς δεξιά
+      right.focus();
+      right.select();                // προαιρετικό: επιλέγει το κείμενο
+      // Αν θες και στο clipboard:
+      // navigator.clipboard?.writeText(right.value).catch(() => {});
+    });
+  </script>
+</body>
+</html>
